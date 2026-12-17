@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Empire State Apparel LLC | Modern New York Fashion & Accessories</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#162447',
+                            900: '#0B132B',
+                            950: '#070C1D',
+                        },
+                        coral: {
+                            400: '#FF7B54',
+                            500: '#FF5A36',
+                            600: '#E84522',
+                        },
+                        indigoRoyal: {
+                            500: '#4F46E5',
+                            600: '#4338CA',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom subtle animations and scrollbar */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased overflow-x-hidden">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-gradient-to-r from-navy-900 via-indigoRoyal-600 to-coral-500 text-white text-xs sm:text-sm py-2 px-4 text-center font-medium tracking-wide">
+        <i class="fa-solid fa-truck-fast mr-1.5"></i> Free Standard US Shipping on Orders Over $75! 
+        <span class="hidden sm:inline opacity-80 mx-2">|</span>
+        <span class="hidden sm:inline">Official NY Registered LLC • Bay Shore, NY</span>
+    </div>
+
+    <!-- Sticky Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-navy-900 via-indigoRoyal-600 to-coral-500 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                        <span class="font-display font-extrabold text-lg tracking-tighter">ES</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display font-extrabold text-lg sm:text-xl leading-none text-navy-900 tracking-tight">Empire State</span>
+                        <span class="text-[10px] sm:text-xs font-bold text-coral-500 tracking-widest uppercase mt-0.5">Apparel LLC</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-8 font-medium text-slate-700 text-sm">
+                    <a href="#shop" class="hover:text-coral-500 transition-colors">Shop</a>
+                    <a href="#collections" class="hover:text-coral-500 transition-colors">Collections</a>
+                    <a href="#about" class="hover:text-coral-500 transition-colors">About Us</a>
+                    <a href="#credentials" class="hover:text-coral-500 transition-colors">Credentials</a>
+                    <a href="#contact" class="hover:text-coral-500 transition-colors">Contact</a>
+                </nav>
+
+                <!-- Right Actions: Search, Cart, Mobile Menu -->
+                <div class="flex items-center gap-2 sm:gap-4">
+                    <button id="searchToggleBtn" aria-label="Toggle Search" class="p-2.5 text-slate-600 hover:text-indigoRoyal-600 hover:bg-slate-100 rounded-full transition-colors">
+                        <i class="fa-solid fa-magnifying-glass text-lg"></i>
+                    </button>
+
+                    <button id="cartOpenBtn" aria-label="Open Cart" class="relative p-2.5 text-slate-800 hover:text-coral-500 hover:bg-slate-100 rounded-full transition-colors">
+                        <i class="fa-solid fa-bag-shopping text-xl"></i>
+                        <span id="cartBadge" class="absolute top-0.5 right-0.5 bg-coral-500 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-sm transform scale-100 transition-transform">0</span>
+                    </button>
+
+                    <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden p-2.5 text-slate-700 hover:bg-slate-100 rounded-full transition-colors">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Expandable Search Bar -->
+        <div id="searchBarContainer" class="hidden border-t border-slate-200 bg-white px-4 py-3 animate-fade-in">
+            <div class="max-w-3xl mx-auto relative">
+                <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                <input type="text" id="searchInput" placeholder="Search hoodies, jackets, sunglasses, New York streetwear..." class="w-full pl-11 pr-10 py-2.5 bg-slate-100 border border-slate-200 rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-indigoRoyal-500 focus:bg-white transition-all">
+                <button id="searchCloseBtn" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-2 shadow-lg">
+            <a href="#shop" class="mobile-nav-link block px-4 py-2.5 rounded-xl font-medium text-slate-800 hover:bg-slate-100 hover:text-coral-500">Shop</a>
+            <a href="#collections" class="mobile-nav-link block px-4 py-2.5 rounded-xl font-medium text-slate-800 hover:bg-slate-100 hover:text-coral-500">Collections</a>
+            <a href="#about" class="mobile-nav-link block px-4 py-2.5 rounded-xl font-medium text-slate-800 hover:bg-slate-100 hover:text-coral-500">About Us</a>
+            <a href="#credentials" class="mobile-nav-link block px-4 py-2.5 rounded-xl font-medium text-slate-800 hover:bg-slate-100 hover:text-coral-500">Business Credentials</a>
+            <a href="#contact" class="mobile-nav-link block px-4 py-2.5 rounded-xl font-medium text-slate-800 hover:bg-slate-100 hover:text-coral-500">Contact</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative bg-navy-900 text-white overflow-hidden">
+        <!-- Colorful Gradient Background Blobs -->
+        <div class="absolute inset-0 opacity-30 pointer-events-none">
+            <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-indigoRoyal-600 blur-3xl"></div>
+            <div class="absolute top-1/2 -right-24 w-96 h-96 rounded-full bg-coral-500 blur-3xl"></div>
+            <div class="absolute -bottom-24 left-1/3 w-80 h-80 rounded-full bg-sky-500 blur-3xl"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-xs sm:text-sm font-semibold text-coral-400">
+                        <i class="fa-solid fa-sparkles"></i>
+                        <span>New York Streetwear & Boutique Essentials</span>
+                    </div>
+                    <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl leading-tight tracking-tight">
+                        Elevate Your Style with <span class="text-transparent bg-clip-text bg-gradient-to-r from-coral-400 via-orange-300 to-indigo-300">Empire State</span> Apparel
+                    </h1>
+                    <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Bold colors, premium fabrics, and effortless USA silhouettes. Designed for city streets and weekend escapes—shipped directly from Bay Shore, New York.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#shop" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-coral-500 to-orange-500 hover:from-coral-600 hover:to-orange-600 text-white font-bold text-sm sm:text-base shadow-lg shadow-coral-500/30 transition-all hover:-translate-y-0.5 text-center">
+                            Shop New Arrivals <i class="fa-solid fa-arrow-right ml-2"></i>
+                        </a>
+                        <a href="#collections" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-sm sm:text-base backdrop-blur-sm transition-all text-center">
+                            Explore Collections
+                        </a>
+                    </div>
+
+                    <!-- Trust Badges -->
+                    <div class="pt-6 grid grid-cols-3 gap-4 border-t border-white/15 max-w-xl mx-auto lg:mx-0">
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-2 text-xs sm:text-sm text-slate-200">
+                            <i class="fa-solid fa-truck-fast text-coral-400 text-lg"></i>
+                            <span class="font-medium">Fast US Shipping</span>
+                        </div>
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-2 text-xs sm:text-sm text-slate-200">
+                            <i class="fa-solid fa-rotate-left text-indigo-300 text-lg"></i>
+                            <span class="font-medium">30-Day Returns</span>
+                        </div>
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-2 text-xs sm:text-sm text-slate-200">
+                            <i class="fa-solid fa-certificate text-emerald-400 text-lg"></i>
+                            <span class="font-medium">NY Registered LLC</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Right Showcase Card -->
+                <div class="lg:col-span-5 relative hidden sm:block">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-white/20 bg-navy-800 group">
+                        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80" 
+                             alt="New York Streetwear Fashion" 
+                             onerror="this.src='https://placehold.co/600x750/162447/ffffff?text=Empire+State+Apparel'"
+                             class="w-full h-[460px] object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-900/20 to-transparent flex flex-col justify-end p-6">
+                            <span class="inline-block w-max px-3 py-1 rounded-full bg-coral-500 text-white text-xs font-bold uppercase tracking-wider mb-2">Winter / Spring Drop</span>
+                            <h3 class="font-display font-bold text-2xl text-white">Hudson Street Collection</h3>
+                            <p class="text-slate-300 text-sm mt-1">Starting at $28.00 USD</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Collections Strip -->
+    <section id="collections" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+            <div>
+                <span class="text-coral-500 font-bold text-xs uppercase tracking-widest">Curated Categories</span>
+                <h2 class="font-display font-extrabold text-3xl text-navy-900 mt-1">Shop by Collection</h2>
+            </div>
+            <p class="text-slate-500 text-sm max-w-md">Handpicked essentials crafted for bold everyday confidence across all four New York seasons.</p>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+            <button onclick="filterCategory('Women')" class="group relative rounded-2xl overflow-hidden h-44 sm:h-56 text-left shadow-sm hover:shadow-xl transition-all">
+                <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=600&q=80" alt="Women's Fashion" onerror="this.src='https://placehold.co/400x300/FF5A36/ffffff?text=Women'" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-navy-900/20 to-transparent p-4 flex flex-col justify-end">
+                    <span class="text-white font-display font-bold text-lg sm:text-xl">Women</span>
+                    <span class="text-coral-300 text-xs font-medium">Dresses, Knits & Sets <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                </div>
+            </button>
+            <button onclick="filterCategory('Men')" class="group relative rounded-2xl overflow-hidden h-44 sm:h-56 text-left shadow-sm hover:shadow-xl transition-all">
+                <img src="https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?auto=format&fit=crop&w=600&q=80" alt="Men's Fashion" onerror="this.src='https://placehold.co/400x300/162447/ffffff?text=Men'" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-navy-900/20 to-transparent p-4 flex flex-col justify-end">
+                    <span class="text-white font-display font-bold text-lg sm:text-xl">Men</span>
+                    <span class="text-indigo-300 text-xs font-medium">Hoodies, Tees & Shirts <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                </div>
+            </button>
+            <button onclick="filterCategory('Outerwear')" class="group relative rounded-2xl overflow-hidden h-44 sm:h-56 text-left shadow-sm hover:shadow-xl transition-all">
+                <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=600&q=80" alt="Outerwear" onerror="this.src='https://placehold.co/400x300/4F46E5/ffffff?text=Outerwear'" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-navy-900/20 to-transparent p-4 flex flex-col justify-end">
+                    <span class="text-white font-display font-bold text-lg sm:text-xl">Outerwear</span>
+                    <span class="text-sky-300 text-xs font-medium">Jackets & Puffer Coats <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                </div>
+            </button>
+            <button onclick="filterCategory('Accessories')" class="group relative rounded-2xl overflow-hidden h-44 sm:h-56 text-left shadow-sm hover:shadow-xl transition-all">
+                <img src="https://images.unsplash.com/photo-1523779105320-d1cd346ff52b?auto=format&fit=crop&w=600&q=80" alt="Accessories" onerror="this.src='https://placehold.co/400x300/0B132B/ffffff?text=Accessories'" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-navy-900/20 to-transparent p-4 flex flex-col justify-end">
+                    <span class="text-white font-display font-bold text-lg sm:text-xl">Accessories</span>
+                    <span class="text-amber-300 text-xs font-medium">Bags, Caps & Shades <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                </div>
+            </button>
+        </div>
+    </section>
+
+    <!-- Main Interactive Product Catalog -->
+    <section id="shop" class="bg-white py-16 border-y border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-indigoRoyal-600 font-bold text-xs uppercase tracking-widest">Trending Now</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy-900 mt-1">Our Featured Catalog</h2>
+                <p class="text-slate-500 text-sm sm:text-base mt-2">Filter by category or use the search bar above to find your next favorite outfit.</p>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto hide-scrollbar pb-4 mb-8" id="categoryTabs">
+                <button data-category="All" class="cat-tab active px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-navy-900 text-white shadow-md whitespace-nowrap">All Items</button>
+                <button data-category="Women" class="cat-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">Women</button>
+                <button data-category="Men" class="cat-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">Men</button>
+                <button data-category="Outerwear" class="cat-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">Outerwear</button>
+                <button data-category="Accessories" class="cat-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">Accessories</button>
+            </div>
+
+            <!-- Products Grid -->
+            <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Populated by JavaScript -->
+            </div>
+
+            <!-- Empty Search State -->
+            <div id="noProductsFound" class="hidden text-center py-16">
+                <div class="w-16 h-16 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-4 text-2xl">
+                    <i class="fa-solid fa-box-open"></i>
+                </div>
+                <h3 class="font-display font-bold text-lg text-navy-900">No products match your search</h3>
+                <p class="text-slate-500 text-sm mt-1">Try clearing your search term or selecting a different category.</p>
+                <button onclick="resetFilters()" class="mt-4 px-5 py-2 rounded-full bg-indigoRoyal-600 text-white text-sm font-semibold hover:bg-indigoRoyal-500 transition-colors">Show All Products</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Our NY Brand & Official Business Credentials -->
+    <section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-6 space-y-6">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-indigoRoyal-500/10 text-indigoRoyal-600 text-xs font-bold uppercase tracking-widest">About Our Brand</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy-900 leading-tight">Crafted with New York Spirit. Built for Trust.</h2>
+                <p class="text-slate-600 text-base leading-relaxed">
+                    <strong>Empire State Apparel LLC</strong> is a proud domestic New York clothing and accessories retailer headquartered in Bay Shore, NY. We bring vibrant, contemporary American fashion directly to your doorstep with transparent pricing, reliable nationwide shipping, and responsive customer care.
+                </p>
+                <div class="grid grid-cols-2 gap-4 pt-2">
+                    <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
+                        <div class="text-2xl font-display font-extrabold text-coral-500">100%</div>
+                        <div class="text-xs sm:text-sm font-medium text-slate-600 mt-1">Quality Checked Apparel</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
+                        <div class="text-2xl font-display font-extrabold text-indigoRoyal-600">50 States</div>
+                        <div class="text-xs sm:text-sm font-medium text-slate-600 mt-1">Reliable US Delivery</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Official Business Credentials Card -->
+            <div id="credentials" class="lg:col-span-6">
+                <div class="rounded-3xl bg-gradient-to-br from-navy-900 via-navy-800 to-indigoRoyal-600 p-6 sm:p-8 text-white shadow-2xl relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-6 opacity-10 text-8xl pointer-events-none">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div class="relative">
+                        <div class="flex items-center justify-between border-b border-white/15 pb-4 mb-5">
+                            <div>
+                                <p class="text-xs uppercase tracking-widest text-coral-400 font-bold">Official Business Credentials</p>
+                                <h3 class="font-display font-bold text-xl sm:text-2xl mt-0.5">Empire State Apparel LLC</h3>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Active
+                            </span>
+                        </div>
+
+                        <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                            <div class="bg-white/5 rounded-xl p-3 border border-white/10">
+                                <dt class="text-slate-400 text-xs">Entity Type</dt>
+                                <dd class="font-semibold text-white mt-0.5">Limited Liability Company (Domestic LLC)</dd>
+                            </div>
+                            <div class="bg-white/5 rounded-xl p-3 border border-white/10">
+                                <dt class="text-slate-400 text-xs">Entity Number</dt>
+                                <dd class="font-mono font-bold text-coral-300 mt-0.5">15890342-7712</dd>
+                            </div>
+                            <div class="bg-white/5 rounded-xl p-3 border border-white/10">
+                                <dt class="text-slate-400 text-xs">Formation / Renewal</dt>
+                                <dd class="font-semibold text-white mt-0.5">10/04/2025 — Renew By: 08/31/2027</dd>
+                            </div>
+                            <div class="bg-white/5 rounded-xl p-3 border border-white/10">
+                                <dt class="text-slate-400 text-xs">Direct Phone</dt>
+                                <dd class="font-semibold text-white mt-0.5">
+                                    <a href="tel:+18573752177" class="hover:text-coral-400 transition-colors">+1 (857) 375-2177</a>
+                                </dd>
+                            </div>
+                            <div class="sm:col-span-2 bg-white/5 rounded-xl p-3 border border-white/10">
+                                <dt class="text-slate-400 text-xs">Registered Business Address</dt>
+                                <dd class="font-semibold text-white mt-0.5 flex items-center gap-2">
+                                    <i class="fa-solid fa-location-dot text-coral-400"></i>
+                                    209 Ithaca St, Bay Shore, NY 11706-4734, United States
+                                </dd>
+                            </div>
+                            <div class="sm:col-span-2 bg-white/5 rounded-xl p-3 border border-white/10">
+                                <dt class="text-slate-400 text-xs">Profession / Industry</dt>
+                                <dd class="font-semibold text-white mt-0.5">Clothing and Clothing Accessories Retailers</dd>
+                            </div>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Reviews Section -->
+    <section class="bg-slate-100 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <span class="text-coral-500 font-bold text-xs uppercase tracking-widest">Verified Shoppers</span>
+                <h2 class="font-display font-extrabold text-3xl text-navy-900 mt-1">What Our Customers Say</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200/80">
+                    <div class="flex text-amber-400 text-sm mb-3">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">"The Manhattan Puffer Jacket exceeded my expectations. Warm, lightweight, and the coral color pops in real life. Super fast shipping to Brooklyn!"</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-indigoRoyal-600 text-white font-bold text-xs flex items-center justify-center">JM</div>
+                        <div>
+                            <div class="font-bold text-sm text-navy-900">Jessica M.</div>
+                            <div class="text-xs text-slate-400">Brooklyn, NY</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200/80">
+                    <div class="flex text-amber-400 text-sm mb-3">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">"Ordered two heavyweight hoodies and a crossbody bag. The fabric quality feels like a high-end SoHo boutique without the crazy markup."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-coral-500 text-white font-bold text-xs flex items-center justify-center">DT</div>
+                        <div>
+                            <div class="font-bold text-sm text-navy-900">Devon T.</div>
+                            <div class="text-xs text-slate-400">Boston, MA</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200/80">
+                    <div class="flex text-amber-400 text-sm mb-3">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                    </div>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">"Love knowing I'm buying from a registered New York LLC. Customer support answered my sizing question in minutes. Will definitely shop again!"</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-emerald-600 text-white font-bold text-xs flex items-center justify-center">AR</div>
+                        <div>
+                            <div class="font-bold text-sm text-navy-900">Amanda R.</div>
+                            <div class="text-xs text-slate-400">Long Island, NY</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Signup -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="rounded-3xl bg-gradient-to-r from-coral-500 via-orange-500 to-indigoRoyal-600 p-8 sm:p-12 text-center text-white shadow-xl">
+            <h2 class="font-display font-extrabold text-2xl sm:text-4xl">Get 15% Off Your First Order</h2>
+            <p class="text-white/90 text-sm sm:text-base mt-2 max-w-xl mx-auto">Join the Empire State Apparel insider list for early access to seasonal drops, exclusive flash sales, and style guides.</p>
+            <form id="newsletterForm" class="mt-6 max-w-md mx-auto flex flex-col sm:flex-row gap-3">
+                <input type="email" id="newsletterEmail" required placeholder="Enter your email address" class="flex-1 px-5 py-3.5 rounded-full text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-navy-900">
+                <button type="submit" class="px-7 py-3.5 rounded-full bg-navy-900 hover:bg-navy-950 text-white font-bold text-sm shadow-lg transition-colors whitespace-nowrap">Subscribe Now</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Multi-Column Footer -->
+    <footer id="contact" class="bg-navy-950 text-slate-300 pt-14 pb-8 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+                
+                <!-- Column 1: Brand -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigoRoyal-600 to-coral-500 flex items-center justify-center text-white font-display font-extrabold">ES</div>
+                        <span class="font-display font-extrabold text-lg text-white">Empire State Apparel LLC</span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Clothing and Clothing Accessories Retailers. Modern New York fashion delivered across the United States.
+                    </p>
+                    <p class="text-xs text-slate-500 font-mono">NY Entity #15890342-7712 • Status: Active</p>
+                </div>
+
+                <!-- Column 2: Quick Links -->
+                <div>
+                    <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Quick Links</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#shop" class="hover:text-coral-400 transition-colors">Shop All Apparel</a></li>
+                        <li><a href="#collections" class="hover:text-coral-400 transition-colors">Featured Collections</a></li>
+                        <li><a href="#about" class="hover:text-coral-400 transition-colors">About Our Brand</a></li>
+                        <li><a href="#credentials" class="hover:text-coral-400 transition-colors">Business Credentials</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Policies -->
+                <div>
+                    <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Customer Care</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#" class="hover:text-coral-400 transition-colors">Shipping & Delivery (Free $75+)</a></li>
+                        <li><a href="#" class="hover:text-coral-400 transition-colors">30-Day Return Policy</a></li>
+                        <li><a href="#" class="hover:text-coral-400 transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-coral-400 transition-colors">Terms of Service</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Contact Details -->
+                <div>
+                    <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Contact Us</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot text-coral-400 mt-1"></i>
+                            <span>209 Ithaca St, Bay Shore, NY 11706-4734, United States</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-coral-400"></i>
+                            <a href="tel:+18573752177" class="hover:text-white transition-colors">+1 (857) 375-2177</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-clock text-coral-400"></i>
+                            <span>Mon–Sat: 9:00 AM – 7:00 PM EST</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>&copy; 2026 Empire State Apparel LLC. All rights reserved.</p>
+                <div class="flex items-center gap-4 text-base text-slate-400">
+                    <i class="fa-brands fa-cc-visa hover:text-white transition-colors"></i>
+                    <i class="fa-brands fa-cc-mastercard hover:text-white transition-colors"></i>
+                    <i class="fa-brands fa-cc-amex hover:text-white transition-colors"></i>
+                    <i class="fa-brands fa-cc-apple-pay hover:text-white transition-colors"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Slide-Over Shopping Cart Drawer -->
+    <div id="cartOverlay" class="fixed inset-0 bg-navy-950/60 backdrop-blur-sm z-50 hidden transition-opacity"></div>
+    <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Drawer Header -->
+        <div class="px-6 py-5 border-b border-slate-200 flex items-center justify-between">
+            <h3 class="font-display font-bold text-lg text-navy-900 flex items-center gap-2">
+                <i class="fa-solid fa-bag-shopping text-coral-500"></i> Your Shopping Bag
+                <span id="cartDrawerCount" class="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">0</span>
+            </h3>
+            <button id="cartCloseBtn" class="p-2 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-full transition-colors">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+
+        <!-- Free Shipping Progress Bar -->
+        <div class="bg-slate-50 px-6 py-3 border-b border-slate-200">
+            <p id="shippingProgressText" class="text-xs font-medium text-slate-700 mb-1.5">Add $75.00 more for Free US Shipping!</p>
+            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                <div id="shippingProgressBar" class="h-full bg-gradient-to-r from-indigoRoyal-500 to-coral-500 w-0 transition-all duration-300"></div>
+            </div>
+        </div>
+
+        <!-- Cart Items List -->
+        <div id="cartItemsContainer" class="flex-1 overflow-y-auto px-6 py-4 space-y-4">
+            <!-- Populated by JS -->
+        </div>
+
+        <!-- Drawer Footer / Totals -->
+        <div class="border-t border-slate-200 px-6 py-5 bg-slate-50 space-y-3">
+            <div class="space-y-1.5 text-sm">
+                <div class="flex justify-between text-slate-600">
+                    <span>Subtotal</span>
+                    <span id="cartSubtotal" class="font-semibold text-navy-900">$0.00</span>
+                </div>
+                <div class="flex justify-between text-slate-600">
+                    <span>Shipping</span>
+                    <span id="cartShipping" class="font-semibold text-navy-900">$0.00</span>
+                </div>
+                <div class="flex justify-between text-slate-600">
+                    <span>Estimated Tax (NY 8.6%)</span>
+                    <span id="cartTax" class="font-semibold text-navy-900">$0.00</span>
+                </div>
+                <div class="flex justify-between text-base font-display font-bold text-navy-900 pt-2 border-t border-slate-200">
+                    <span>Total</span>
+                    <span id="cartTotal">$0.00</span>
+                </div>
+            </div>
+            <button id="proceedCheckoutBtn" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-navy-900 to-indigoRoyal-600 hover:from-coral-500 hover:to-orange-500 text-white font-bold text-sm shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+                Proceed to Checkout <i class="fa-solid fa-lock ml-1.5 text-xs"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Product Quick-View Modal -->
+    <div id="quickViewModal" class="fixed inset-0 bg-navy-950/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl relative animate-fade-in">
+            <button onclick="closeQuickView()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/90 text-slate-700 hover:bg-slate-100 flex items-center justify-center shadow-md">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="quickViewContent" class="grid grid-cols-1 md:grid-cols-2">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="fixed inset-0 bg-navy-950/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl relative animate-fade-in max-h-[90vh] flex flex-col">
+            <div class="px-6 py-4 bg-navy-900 text-white flex items-center justify-between">
+                <h3 class="font-display font-bold text-lg">Express Checkout</h3>
+                <button onclick="closeCheckout()" class="text-slate-300 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <div class="p-6 overflow-y-auto space-y-4">
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 text-sm">
+                    <div class="font-bold text-navy-900 mb-2">Order Summary</div>
+                    <div id="checkoutSummaryItems" class="space-y-1 text-slate-600 text-xs max-h-28 overflow-y-auto"></div>
+                    <div class="flex justify-between font-bold text-navy-900 border-t border-slate-200 pt-2 mt-2">
+                        <span>Total Due</span>
+                        <span id="checkoutTotalAmount">$0.00</span>
+                    </div>
+                </div>
+                <form id="checkoutForm" class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Full Name</label>
+                        <input type="text" id="custName" required placeholder="John Doe" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigoRoyal-500">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Phone Number</label>
+                            <input type="tel" id="custPhone" required placeholder="+1 (555) 000-0000" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigoRoyal-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Email Address</label>
+                            <input type="email" id="custEmail" required placeholder="john@example.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigoRoyal-500">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">US Shipping Address</label>
+                        <input type="text" id="custAddress" required placeholder="Street, City, State, ZIP" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigoRoyal-500">
+                    </div>
+                    <div class="pt-2 flex flex-col gap-2">
+                        <button type="submit" class="w-full py-3 rounded-xl bg-coral-500 hover:bg-coral-600 text-white font-bold text-sm shadow-md transition-colors">
+                            Place Order Now <i class="fa-solid fa-check-circle ml-1"></i>
+                        </button>
+                        <button type="button" onclick="sendWhatsAppOrder()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition-colors flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-lg"></i> Order via WhatsApp (+1 857-375-2177)
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Confirmation Modal -->
+    <div id="orderSuccessModal" class="fixed inset-0 bg-navy-950/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-8 text-center shadow-2xl animate-fade-in">
+            <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto text-3xl mb-4">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h3 class="font-display font-extrabold text-2xl text-navy-900">Order Confirmed!</h3>
+            <p class="text-slate-600 text-sm mt-2">Thank you for shopping with <strong>Empire State Apparel LLC</strong>. Your order ID is <span id="orderIdDisplay" class="font-mono font-bold text-indigoRoyal-600">#ESA-1024</span>.</p>
+            <button onclick="closeOrderSuccess()" class="mt-6 w-full py-3 rounded-xl bg-navy-900 text-white font-bold text-sm hover:bg-navy-800 transition-colors">Continue Shopping</button>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 space-y-2 pointer-events-none"></div>
+
+    <!-- Application JavaScript -->
+    <script>
+        // --- Product Catalog Data ---
+        const products = [
+            {
+                id: 1,
+                name: "Hudson Heavyweight Hoodie",
+                category: "Men",
+                price: 64.00,
+                rating: 4.9,
+                reviews: 128,
+                badge: "Best Seller",
+                badgeColor: "bg-coral-500",
+                image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80",
+                desc: "Ultra-soft 420GSM fleece hoodie tailored with a relaxed New York streetwear fit."
+            },
+            {
+                id: 2,
+                name: "SoHo Ribbed Knit Dress",
+                category: "Women",
+                price: 78.00,
+                rating: 4.8,
+                reviews: 94,
+                badge: "New Drop",
+                badgeColor: "bg-indigoRoyal-600",
+                image: "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=600&q=80",
+                desc: "Breathable, curve-flattering knit midi dress perfect for city brunches or evening outings."
+            },
+            {
+                id: 3,
+                name: "Manhattan Coral Puffer Jacket",
+                category: "Outerwear",
+                price: 129.00,
+                rating: 5.0,
+                reviews: 67,
+                badge: "Hot",
+                badgeColor: "bg-orange-500",
+                image: "https://images.unsplash.com/photo-1544923246-77307dd654cb?auto=format&fit=crop&w=600&q=80",
+                desc: "Water-resistant insulated puffer built for crisp New York winters with bold color blocking."
+            },
+            {
+                id: 4,
+                name: "Brooklyn Leather Crossbody",
+                category: "Accessories",
+                price: 49.00,
+                rating: 4.7,
+                reviews: 82,
+                badge: "Popular",
+                badgeColor: "bg-emerald-600",
+                image: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=600&q=80",
+                desc: "Compact everyday crossbody bag crafted from durable vegan pebble leather with gold hardware."
+            },
+            {
+                id: 5,
+                name: "Chelsea Cropped Blazer",
+                category: "Women",
+                price: 92.00,
+                rating: 4.9,
+                reviews: 53,
+                badge: "Limited",
+                badgeColor: "bg-navy-900",
+                image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=600&q=80",
+                desc: "Structured modern tailoring that transitions seamlessly from office desk to dinner."
+            },
+            {
+                id: 6,
+                name: "Liberty Classic Bomber Jacket",
+                category: "Outerwear",
+                price: 110.00,
+                rating: 4.8,
+                reviews: 76,
+                badge: "Trending",
+                badgeColor: "bg-sky-600",
+                image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=600&q=80",
+                desc: "Sleek matte-finish nylon bomber with ribbed cuffs and interior zippered pocket."
+            },
+            {
+                id: 7,
+                name: "Astoria Essential Graphic Tee",
+                category: "Men",
+                price: 34.00,
+                rating: 4.6,
+                reviews: 145,
+                badge: "Value",
+                badgeColor: "bg-coral-500",
+                image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80",
+                desc: "100% combed organic cotton tee featuring minimalist NYC typography."
+            },
+            {
+                id: 8,
+                name: "Long Island Aviator Shades",
+                category: "Accessories",
+                price: 28.00,
+                rating: 4.8,
+                reviews: 110,
+                badge: "UV400",
+                badgeColor: "bg-indigoRoyal-600",
+                image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=600&q=80",
+                desc: "Polarized UV400 lenses housed in a featherlight metallic frame for sunny days."
+            }
+        ];
+
+        // --- App State ---
+        let cart = [];
+        let activeCategory = 'All';
+        let searchQuery = '';
+
+        // --- DOM Elements ---
+        const productsGrid = document.getElementById('productsGrid');
+        const noProductsFound = document.getElementById('noProductsFound');
+        const categoryTabs = document.querySelectorAll('.cat-tab');
+        const searchInput = document.getElementById('searchInput');
+        const searchBarContainer = document.getElementById('searchBarContainer');
+        const cartDrawer = document.getElementById('cartDrawer');
+        const cartOverlay = document.getElementById('cartOverlay');
+        const cartBadge = document.getElementById('cartBadge');
+        const cartDrawerCount = document.getElementById('cartDrawerCount');
+        const cartItemsContainer = document.getElementById('cartItemsContainer');
+        const proceedCheckoutBtn = document.getElementById('proceedCheckoutBtn');
+
+        // --- Render Products ---
+        function renderProducts() {
+            const filtered = products.filter(p => {
+                const matchCat = activeCategory === 'All' || p.category === activeCategory;
+                const matchSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                    p.category.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchCat && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                productsGrid.innerHTML = '';
+                noProductsFound.classList.remove('hidden');
+                return;
+            }
+
+            noProductsFound.classList.add('hidden');
+            productsGrid.innerHTML = filtered.map(p => `
+                <div class="group bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col animate-fade-in">
+                    <div class="relative h-64 overflow-hidden bg-slate-100 cursor-pointer" onclick="openQuickView(${p.id})">
+                        <img src="${p.image}" alt="${p.name}" 
+                             onerror="this.src='https://placehold.co/400x400/162447/ffffff?text=${encodeURIComponent(p.name)}'"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-white ${p.badgeColor} shadow-sm">${p.badge}</span>
+                        <button onclick="event.stopPropagation(); openQuickView(${p.id})" class="absolute bottom-3 left-1/2 -translate-x-1/2 translate-y-12 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300 px-4 py-2 rounded-full bg-white/95 text-navy-900 text-xs font-bold shadow-lg whitespace-nowrap">
+                            <i class="fa-regular fa-eye mr-1"></i> Quick View
+                        </button>
+                    </div>
+                    <div class="p-4 flex flex-col flex-1">
+                        <div class="flex items-center justify-between text-xs text-slate-500 mb-1">
+                            <span class="font-medium text-indigoRoyal-600">${p.category}</span>
+                            <span class="flex items-center gap-1 text-amber-500 font-semibold">
+                                <i class="fa-solid fa-star text-[10px]"></i> ${p.rating}
+                            </span>
+                        </div>
+                        <h3 class="font-display font-bold text-navy-900 text-base leading-snug mb-2 cursor-pointer hover:text-coral-500 transition-colors" onclick="openQuickView(${p.id})">${p.name}</h3>
+                        <div class="mt-auto flex items-center justify-between pt-2">
+                            <span class="font-display font-extrabold text-lg text-navy-900">$${p.price.toFixed(2)}</span>
+                            <button onclick="addToCart(${p.id}, 'M', 1)" class="px-3.5 py-2 rounded-xl bg-navy-900 hover:bg-coral-500 text-white text-xs font-bold transition-colors shadow-sm flex items-center gap-1.5">
+                                <i class="fa-solid fa-plus"></i> Add
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // --- Category Filtering ---
+        function filterCategory(category) {
+            activeCategory = category;
+            categoryTabs.forEach(tab => {
+                if (tab.dataset.category === category) {
+                    tab.className = 'cat-tab active px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-navy-900 text-white shadow-md whitespace-nowrap';
+                } else {
+                    tab.className = 'cat-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap';
+                }
+            });
+            renderProducts();
+            document.getElementById('shop').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        categoryTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                filterCategory(tab.dataset.category);
+            });
+        });
+
+        function resetFilters() {
+            searchQuery = '';
+            searchInput.value = '';
+            filterCategory('All');
+        }
+
+        // --- Search Toggle & Input ---
+        document.getElementById('searchToggleBtn').addEventListener('click', () => {
+            searchBarContainer.classList.toggle('hidden');
+            if (!searchBarContainer.classList.contains('hidden')) searchInput.focus();
+        });
+        document.getElementById('searchCloseBtn').addEventListener('click', () => {
+            searchBarContainer.classList.add('hidden');
+            searchQuery = '';
+            searchInput.value = '';
+            renderProducts();
+        });
+        searchInput.addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            renderProducts();
+        });
+
+        // --- Mobile Menu Toggle ---
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => document.getElementById('mobileMenu').classList.add('hidden'));
+        });
+
+        // --- Cart Functions ---
+        function addToCart(productId, size = 'M', qty = 1) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            const existing = cart.find(item => item.id === productId && item.size === size);
+            if (existing) {
+                existing.qty += qty;
+            } else {
+                cart.push({ ...product, size, qty });
+            }
+            updateCartUI();
+            showToast(`Added ${product.name} (${size}) to bag!`);
+        }
+
+        function updateQty(productId, size, delta) {
+            const item = cart.find(i => i.id === productId && i.size === size);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => !(i.id === productId && i.size === size));
+            }
+            updateCartUI();
+        }
+
+        function removeItem(productId, size) {
+            cart = cart.filter(i => !(i.id === productId && i.size === size));
+            updateCartUI();
+            showToast('Item removed from bag', 'info');
+        }
+
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
+            cartBadge.textContent = totalItems;
+            cartDrawerCount.textContent = totalItems;
+
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = `
+                    <div class="text-center py-14 text-slate-400">
+                        <i class="fa-solid fa-bag-shopping text-4xl mb-3 opacity-30"></i>
+                        <p class="font-medium text-slate-600">Your shopping bag is empty</p>
+                        <p class="text-xs mt-1">Explore our New York collection to add items.</p>
+                    </div>
+                `;
+                proceedCheckoutBtn.disabled = true;
+            } else {
+                proceedCheckoutBtn.disabled = false;
+                cartItemsContainer.innerHTML = cart.map(item => `
+                    <div class="flex gap-4 bg-white p-3 rounded-2xl border border-slate-200/80 shadow-sm">
+                        <img src="${item.image}" alt="${item.name}" class="w-16 h-20 rounded-xl object-cover bg-slate-100">
+                        <div class="flex-1 min-w-0">
+                            <div class="flex justify-between items-start gap-2">
+                                <h4 class="font-bold text-sm text-navy-900 truncate">${item.name}</h4>
+                                <button onclick="removeItem(${item.id}, '${item.size}')" class="text-slate-400 hover:text-red-500 text-xs p-1">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </button>
+                            </div>
+                            <p class="text-xs text-slate-500">Size: <span class="font-semibold text-navy-900">${item.size}</span></p>
+                            <div class="flex items-center justify-between mt-2">
+                                <div class="flex items-center border border-slate-200 rounded-lg overflow-hidden">
+                                    <button onclick="updateQty(${item.id}, '${item.size}', -1)" class="px-2.5 py-1 bg-slate-50 hover:bg-slate-200 text-xs font-bold">-</button>
+                                    <span class="px-3 py-1 text-xs font-bold">${item.qty}</span>
+                                    <button onclick="updateQty(${item.id}, '${item.size}', 1)" class="px-2.5 py-1 bg-slate-50 hover:bg-slate-200 text-xs font-bold">+</button>
+                                </div>
+                                <span class="font-bold text-sm text-navy-900">$${(item.price * item.qty).toFixed(2)}</span>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // Totals & Free Shipping Bar
+            const subtotal = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+            const freeShipThreshold = 75;
+            const shipping = subtotal === 0 ? 0 : (subtotal >= freeShipThreshold ? 0 : 8.95);
+            const tax = subtotal * 0.086; // NY approx tax
+            const total = subtotal + shipping + tax;
+
+            document.getElementById('cartSubtotal').textContent = `$${subtotal.toFixed(2)}`;
+            document.getElementById('cartShipping').textContent = shipping === 0 && subtotal > 0 ? 'FREE' : `$${shipping.toFixed(2)}`;
+            document.getElementById('cartTax').textContent = `$${tax.toFixed(2)}`;
+            document.getElementById('cartTotal').textContent = `$${total.toFixed(2)}`;
+
+            const pct = Math.min(100, (subtotal / freeShipThreshold) * 100);
+            document.getElementById('shippingProgressBar').style.width = `${pct}%`;
+            const remaining = Math.max(0, freeShipThreshold - subtotal);
+            document.getElementById('shippingProgressText').textContent = subtotal >= freeShipThreshold
+                ? 'You unlocked FREE Standard US Shipping!'
+                : `Add $${remaining.toFixed(2)} more for Free US Shipping!`;
+        }
+
+        // Open / Close Cart Drawer
+        function openCart() {
+            cartOverlay.classList.remove('hidden');
+            cartDrawer.classList.remove('translate-x-full');
+        }
+        function closeCart() {
+            cartOverlay.classList.add('hidden');
+            cartDrawer.classList.add('translate-x-full');
+        }
+        document.getElementById('cartOpenBtn').addEventListener('click', openCart);
+        document.getElementById('cartCloseBtn').addEventListener('click', closeCart);
+        cartOverlay.addEventListener('click', closeCart);
+
+        // --- Quick View Modal ---
+        function openQuickView(productId) {
+            const p = products.find(item => item.id === productId);
+            if (!p) return;
+            const content = document.getElementById('quickViewContent');
+            content.innerHTML = `
+                <div class="h-64 md:h-auto bg-slate-100">
+                    <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover">
+                </div>
+                <div class="p-6 flex flex-col justify-between space-y-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-indigoRoyal-600">${p.category}</span>
+                        <h3 class="font-display font-extrabold text-2xl text-navy-900 mt-1">${p.name}</h3>
+                        <div class="flex items-center gap-2 mt-1">
+                            <span class="text-amber-500 text-sm"><i class="fa-solid fa-star"></i> ${p.rating}</span>
+                            <span class="text-xs text-slate-400">(${p.reviews} reviews)</span>
+                        </div>
+                        <p class="font-display font-extrabold text-2xl text-coral-500 mt-3">$${p.price.toFixed(2)} USD</p>
+                        <p class="text-slate-600 text-sm mt-3 leading-relaxed">${p.desc}</p>
+                        
+                        <div class="mt-4">
+                            <label class="block text-xs font-bold text-slate-700 mb-2">Select Size</label>
+                            <div class="flex gap-2" id="qvSizeButtons">
+                                ${['S','M','L','XL'].map((s, idx) => `
+                                    <button type="button" data-size="${s}" onclick="selectQvSize(this)" class="qv-size-btn w-10 h-10 rounded-xl border text-xs font-bold transition-all ${idx===1 ? 'bg-navy-900 text-white border-navy-900' : 'border-slate-300 text-slate-700 hover:border-navy-900'}">${s}</button>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="addFromQuickView(${p.id})" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-coral-500 to-orange-500 hover:from-coral-600 hover:to-orange-600 text-white font-bold text-sm shadow-lg transition-all">
+                        Add to Shopping Bag <i class="fa-solid fa-bag-shopping ml-1.5"></i>
+                    </button>
+                </div>
+            `;
+            document.getElementById('quickViewModal').classList.remove('hidden');
+        }
+        let selectedQvSize = 'M';
+        function selectQvSize(btn) {
+            selectedQvSize = btn.dataset.size;
+            document.querySelectorAll('.qv-size-btn').forEach(b => {
+                b.className = 'qv-size-btn w-10 h-10 rounded-xl border text-xs font-bold transition-all border-slate-300 text-slate-700 hover:border-navy-900';
+            });
+            btn.className = 'qv-size-btn w-10 h-10 rounded-xl border text-xs font-bold transition-all bg-navy-900 text-white border-navy-900';
+        }
+        function addFromQuickView(productId) {
+            addToCart(productId, selectedQvSize, 1);
+            closeQuickView();
+            openCart();
+        }
+        function closeQuickView() {
+            document.getElementById('quickViewModal').classList.add('hidden');
+            selectedQvSize = 'M';
+        }
+
+        // --- Checkout Flow ---
+        proceedCheckoutBtn.addEventListener('click', () => {
+            closeCart();
+            const summaryItems = document.getElementById('checkoutSummaryItems');
+            summaryItems.innerHTML = cart.map(i => `<div class="flex justify-between"><span>${i.qty}x ${i.name} (${i.size})</span><span>$${(i.price*i.qty).toFixed(2)}</span></div>`).join('');
+            document.getElementById('checkoutTotalAmount').textContent = document.getElementById('cartTotal').textContent;
+            document.getElementById('checkoutModal').classList.remove('hidden');
+        });
+        function closeCheckout() {
+            document.getElementById('checkoutModal').classList.add('hidden');
+        }
+
+        document.getElementById('checkoutForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const orderId = '#ESA-' + Math.floor(1000 + Math.random() * 9000);
+            document.getElementById('orderIdDisplay').textContent = orderId;
+            closeCheckout();
+            cart = [];
+            updateCartUI();
+            document.getElementById('orderSuccessModal').classList.remove('hidden');
+        });
+
+        function sendWhatsAppOrder() {
+            const name = document.getElementById('custName').value || 'Customer';
+            const total = document.getElementById('checkoutTotalAmount').textContent;
+            const itemsList = cart.map(i => `${i.qty}x ${i.name} (${i.size})`).join(', ');
+            const msg = encodeURIComponent(`Hello Empire State Apparel LLC! I would like to place an order:\nName: ${name}\nItems: ${itemsList}\nTotal: ${total}`);
+            window.open(`https://wa.me/18573752177?text=${msg}`, '_blank');
+        }
+
+        function closeOrderSuccess() {
+            document.getElementById('orderSuccessModal').classList.add('hidden');
+        }
+
+        // --- Newsletter Signup ---
+        document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('newsletterEmail').value;
+            e.target.reset();
+            showToast(`Thanks for subscribing (${email})! Check your inbox for 15% off.`);
+        });
+
+        // --- Toast Notifications ---
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `px-4 py-3 rounded-xl shadow-lg text-white text-xs sm:text-sm font-semibold flex items-center gap-2 animate-fade-in ${type === 'success' ? 'bg-navy-900 border border-emerald-400/50' : 'bg-slate-800'}`;
+            toast.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-circle-check text-emerald-400' : 'fa-circle-info text-sky-400'}"></i> <span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Initialize
+        renderProducts();
+        updateCartUI();
+    </script>
+</body>
+</html>
